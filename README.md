@@ -15,7 +15,7 @@ Iterative improvements validated via 10-fold cross-validation and Kaggle public 
 | Iteration | Key Econometric Change | Public LB RMSE |
 | :--- | :--- | :---: |
 | **1. Baseline OLS** | Raw linear features (`transaction_date`, `house_age`, `distance_to_mrt`, `convenience_stores`, `latitude`) | `16.24` |
-| **2. Non-Linear Decay & Age Hinge** | Applied $\ln(\text{distance\_to\_mrt})$ winsorized to `[150, 2000]` m and added piecewise `house_age` hinge at 20 years | `15.40170` |
+| **2. Non-Linear Decay & Age Hinge** | Applied `ln(distance_to_mrt)` winsorized to `[150, 2000]` m and added piecewise `house_age` hinge at 20 years | `15.40170` |
 | **3. Spatial Plateau Capping** | Winsorized `latitude` to `[24.950, 24.980]` to model the northern price plateau in Sindian | `15.20104` |
 | **4. Final Tuned OLS (Best)** | Refined thresholds via 10-Fold CV: `age_hinge` at 18 yrs, MRT `[125, 2000]` m, `latitude` `[24.950, 24.978]` | **`15.19879`** |
 
@@ -70,7 +70,6 @@ taiwan-real-estate-ols/
 ├── taiwan_real_estate_ols.ipynb   # Full pipeline: feature engineering, 10-fold CV, OLS diagnostics, export
 ├── requirements.txt
 └── README.md
-
 ```
 
 ---
